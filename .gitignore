@@ -1,0 +1,7 @@
+# 実行で生成される履歴（各自の環境のもの）
+history.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/

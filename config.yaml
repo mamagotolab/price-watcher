@@ -1,0 +1,37 @@
+# ============================================================
+# price-watcher 設定ファイル
+# ここだけ編集すれば動きます。watch.py（コード）は触らなくてOK。
+# ============================================================
+
+# 各ページを取りに行く間隔（秒）。サーバに優しく。1秒以上を推奨。
+interval_seconds: 2
+
+# robots.txt を確認し、取得が禁止されているページは自動でスキップする。
+# 原則 true のまま使ってください（節度あるアクセスのため）。
+respect_robots: true
+
+# 取得した値を貯めておく履歴ファイル（このフォルダ内に作られる）。
+history_csv: "history.csv"
+
+# --- 監視したいページ --------------------------------------
+# name     : 自分が分かるラベル（何でもOK）
+# url      : 監視するページのURL
+# selector : 取りたい部分のCSSセレクタ（ブラウザの「検証」で確認できる）
+#
+# 下の2件はスクレイピング練習用に公開されている学習サイト（books.toscrape.com）。
+# そのまま動作確認に使えます。自分の対象に差し替えるときは、
+# 必ずそのサイトの利用規約と robots.txt を確認してください（README参照）。
+targets:
+  - name: "サンプル書籍Aの価格"
+    url: "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html"
+    selector: "p.price_color"
+
+  - name: "サンプル書籍Bの価格"
+    url: "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html"
+    selector: "p.price_color"
+
+# --- 通知（任意）------------------------------------------
+# Slack または Discord の Incoming Webhook URL を入れると、
+# 値が変化したときだけ通知が飛びます。空欄なら通知しません（CSVには記録されます）。
+notify:
+  webhook_url: ""
